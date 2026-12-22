@@ -5,44 +5,75 @@ permalink: /publication-map/
 author_profile: true
 ---
 
-<p>Explore the full publication record by topic or collaboration. The map includes journal articles, peer-reviewed conference papers, workshops, reports, and magazine contributions listed in my CV.</p>
-
-<nav class="publication-map-nav" aria-label="Publication maps">
-  <a href="#topics">Research topics</a>
-  <a href="#coauthors">Co-authors and affiliations</a>
-</nav>
-
-<div class="publication-map-filters">
-  <label for="publication-category">Publication type</label>
-  <select id="publication-category">
-    <option value="">All types</option>
-  </select>
-  <label for="publication-year">Year</label>
-  <select id="publication-year">
-    <option value="">All years</option>
-  </select>
-  <p id="publication-count" aria-live="polite"></p>
-</div>
+<header class="publication-map-header">
+  <p>Explore the full publication record by topic or collaboration. The map includes journal articles, peer-reviewed conference papers, workshops, reports, and magazine contributions listed in my CV.</p>
+  <nav class="publication-map-nav" aria-label="Publication maps">
+    <a href="#topics">Research topics</a>
+    <a href="#coauthors">Co-authors and affiliations</a>
+  </nav>
+  <div class="publication-map-filters">
+    <label for="publication-category">Publication type
+      <select id="publication-category">
+        <option value="">All types</option>
+      </select>
+    </label>
+    <label for="publication-year">Year
+      <select id="publication-year">
+        <option value="">All years</option>
+      </select>
+    </label>
+    <p id="publication-count" role="status" aria-live="polite"></p>
+  </div>
+</header>
 
 <section id="topics" class="publication-map-section" aria-labelledby="topics-heading">
   <h2 id="topics-heading">Research topics</h2>
   <p>Topic nodes connect to the publications where those themes appear. Select a topic or publication to see its details.</p>
-  <div class="publication-map-scroll">
-    <svg id="topics-graph" role="img" aria-label="Network connecting research topics to publications"></svg>
+  <div class="publication-map-layout">
+    <div class="publication-map-visual">
+      <div class="publication-map-scroll publication-map-scroll-topics">
+        <svg id="topics-graph" role="img" aria-label="Network connecting research topics to publications"></svg>
+      </div>
+    </div>
+    <aside class="publication-map-details-panel" aria-label="Topic details">
+      <h3>Details</h3>
+      <div id="topic-details" class="publication-map-details" aria-live="polite">Select a topic or publication node to see details.</div>
+    </aside>
   </div>
-  <div id="topic-details" class="publication-map-details" aria-live="polite"></div>
 </section>
 
 <section id="coauthors" class="publication-map-section" aria-labelledby="coauthors-heading">
   <h2 id="coauthors-heading">Co-authors and affiliations</h2>
   <p>Connections indicate shared publications; larger nodes represent more works. Affiliations are shown where verified in a source publication. Others are labelled “Not verified” rather than guessed.</p>
-  <div class="publication-map-legend" id="affiliation-legend" aria-label="Affiliation legend"></div>
-  <div class="publication-map-scroll">
-    <svg id="coauthors-graph" role="img" aria-label="Network connecting co-authors through shared publications"></svg>
+  <div class="publication-map-tools">
+    <label for="author-search">Find a co-author
+      <input id="author-search" type="search" list="author-names" placeholder="Type a name">
+    </label>
+    <datalist id="author-names"></datalist>
+    <button id="find-author" type="button">Find</button>
+    <button id="fit-coauthors" type="button">Fit graph</button>
+    <p id="author-search-status" role="status" aria-live="polite"></p>
   </div>
-  <div id="author-details" class="publication-map-details" aria-live="polite"></div>
-  <h3>Browse co-authors</h3>
-  <ul id="author-index" class="author-index"></ul>
+  <p class="publication-map-hint">Drag a node to reposition it or drag the background to pan; scroll over the graph to zoom. Select a node or link to see details.</p>
+  <details class="publication-map-legend-details">
+    <summary>Affiliation color legend</summary>
+    <div class="publication-map-legend" id="affiliation-legend" aria-label="Affiliation legend"></div>
+  </details>
+  <div class="publication-map-layout">
+    <div class="publication-map-visual">
+      <div class="publication-map-scroll publication-map-scroll-coauthors">
+        <svg id="coauthors-graph" role="img" aria-label="Interactive co-author network; drag nodes or the background, and scroll to zoom"></svg>
+      </div>
+    </div>
+    <aside class="publication-map-details-panel" aria-label="Co-author details">
+      <h3>Details</h3>
+      <div id="author-details" class="publication-map-details" aria-live="polite">Select an author or collaboration to see affiliations and shared works.</div>
+    </aside>
+  </div>
+  <details class="author-index-details">
+    <summary>Browse co-authors</summary>
+    <ul id="author-index" class="author-index"></ul>
+  </details>
 </section>
 
 <details class="publication-map-list">
@@ -58,34 +89,76 @@ author_profile: true
 <script src="{{ '/assets/js/publication-graph.js' | relative_url }}" defer></script>
 
 <style>
+  .publication-map-header {
+    padding: 1.1rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid #dce2eb;
+  }
+
+  .publication-map-header > p {
+    margin-top: 0;
+  }
+
   .publication-map-nav,
   .publication-map-filters,
+  .publication-map-tools,
   .publication-map-legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.65rem 1rem;
+    gap: 0.65rem 0.8rem;
     margin: 1rem 0;
   }
 
   .publication-map-nav a {
     display: inline-block;
     padding: 0.45rem 0.8rem;
-    border: 1px solid #176b78;
-    border-radius: 0.3rem;
-    color: #145967;
+    border: 1px solid #aeb9ca;
+    border-radius: 5px;
+    color: #17233a;
     font-weight: 600;
   }
 
-  .publication-map-filters {
-    padding: 0.8rem 1rem;
-    background: #f3f6f7;
-    border-radius: 0.3rem;
+  .publication-map-filters,
+  .publication-map-tools {
+    align-items: end;
+    margin-bottom: 0.4rem;
   }
 
-  .publication-map-filters p {
+  .publication-map-filters label,
+  .publication-map-tools label {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .publication-map-filters select,
+  .publication-map-tools input,
+  .publication-map-tools button {
+    min-height: 2.4rem;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #aeb9ca;
+    border-radius: 5px;
+    background: #fff;
+    font: inherit;
+  }
+
+  .publication-map-tools button {
+    cursor: pointer;
+  }
+
+  .publication-map-filters p,
+  .publication-map-tools p {
     flex-basis: 100%;
     margin: 0;
+    color: #4a5870;
+    font-size: 0.85rem;
+  }
+
+  .publication-map-hint {
+    color: #4a5870;
+    font-size: 0.85rem;
   }
 
   .publication-map-section {
@@ -93,29 +166,60 @@ author_profile: true
     scroll-margin-top: 1rem;
   }
 
-  .publication-map-scroll {
-    max-width: 100%;
-    overflow: auto;
-    border: 1px solid #d5dddf;
+  .publication-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    min-height: 70vh;
     background: #fff;
+    border: 1px solid #dce2eb;
+  }
+
+  .publication-map-visual {
+    min-width: 0;
+    background: #fff;
+  }
+
+  .publication-map-scroll {
+    overflow: auto;
   }
 
   .publication-map-scroll svg {
     display: block;
     width: 100%;
     min-width: 720px;
+  }
+
+  .publication-map-scroll-topics {
+    max-height: 75vh;
+  }
+
+  .publication-map-scroll-topics svg {
     height: auto;
   }
 
-  .publication-map-details {
-    min-height: 3rem;
-    margin: 1rem 0;
-    padding: 0.8rem 1rem;
-    border-left: 4px solid #176b78;
-    background: #f3f6f7;
+  .publication-map-scroll-coauthors {
+    height: 75vh;
+    min-height: 450px;
+    touch-action: none;
   }
 
-  .publication-map-details h3 {
+  .publication-map-scroll-coauthors svg {
+    height: 100%;
+    min-height: 450px;
+  }
+
+  .publication-map-details {
+    overflow-wrap: anywhere;
+  }
+
+  .publication-map-details-panel {
+    max-height: 75vh;
+    padding: 1.1rem;
+    overflow-y: auto;
+    border-left: 1px solid #dce2eb;
+  }
+
+  .publication-map-details-panel h3 {
     margin-top: 0;
   }
 
@@ -124,7 +228,23 @@ author_profile: true
     margin-bottom: 0;
   }
 
-  .publication-map-legend span {
+  .publication-map-legend-details,
+  .author-index-details {
+    margin: 0.8rem 0;
+  }
+
+  .publication-map-legend-details summary,
+  .author-index-details summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .publication-map-legend .affiliation-legend-item {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .publication-map-legend .affiliation-swatch {
     display: inline-block;
     width: 0.8rem;
     height: 0.8rem;
@@ -153,6 +273,11 @@ author_profile: true
   .author-index button:hover,
   .author-index button:focus-visible {
     text-decoration: underline;
+  }
+
+  .author-index-details .author-index {
+    max-height: 20rem;
+    overflow-y: auto;
   }
 
   .publication-map-list {
@@ -189,6 +314,20 @@ author_profile: true
     cursor: pointer;
   }
 
+  .coauthor-node {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .coauthor-node:active {
+    cursor: grabbing;
+  }
+
+  .coauthor-edge {
+    cursor: pointer;
+    pointer-events: stroke;
+  }
+
   .graph-node:focus {
     outline: none;
   }
@@ -209,13 +348,39 @@ author_profile: true
     fill: #7a898c;
   }
 
+  .coauthor-edge:focus {
+    stroke: #152c33;
+    opacity: 0.9;
+  }
+
+  .coauthor-edge.is-highlighted {
+    stroke: #174f5c;
+  }
+
+  @media (max-width: 800px) {
+    .publication-map-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .publication-map-details-panel {
+      max-height: none;
+      border-top: 1px solid #dce2eb;
+      border-left: 0;
+    }
+  }
+
   @media (max-width: 600px) {
     .publication-map-scroll svg {
       min-width: 680px;
     }
 
-    .publication-map-filters label {
+    .publication-map-filters label,
+    .publication-map-tools label {
       flex-basis: 100%;
+    }
+
+    .publication-map-header {
+      padding: 1rem;
     }
   }
 </style>

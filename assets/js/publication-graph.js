@@ -27,6 +27,10 @@
   var countLabel = document.getElementById("publication-count");
   var topicDetails = document.getElementById("topic-details");
   var authorDetails = document.getElementById("author-details");
+  var authorSearch = document.getElementById("author-search");
+  var authorSearchStatus = document.getElementById("author-search-status");
+  var authorNames = document.getElementById("author-names");
+  var coauthorsSvg = document.getElementById("coauthors-graph");
   var topicPalette = [
     "#176b78", "#bf6b2e", "#5b7f3b", "#805b91", "#a3455c",
     "#3975a8", "#a38320", "#507d73", "#775d43", "#6f779e"
@@ -37,6 +41,10 @@
   ];
   var selectedTopic = "";
   var selectedAuthor = "";
+  var selectedLink = null;
+  var coauthorView = { x: 0, y: 0, width: 1000, height: 700 };
+  var coauthorNetwork = null;
+  var coauthorPointer = null;
 
   function makeElement(tag, className, text) {
     var element = document.createElement(tag);
@@ -368,6 +376,48 @@
     authorDetails.appendChild(list);
   }
 
+  function showCollaboration(link) {
+    selectedAuthor = "";
+    selectedLink = link;
+    authorSearch.value = "";
+    authorSearchStatus.textContent = "";
+    updateCoauthorSelection();
+    authorDetails.replaceChildren();
+    authorDetails.appendChild(makeElement(
+      "h4", "", link.source.name + " + " + link.target.name
+    ));
+    authorDetails.appendChild(makeElement(
+      "p", "", link.count + (link.count === 1 ? " shared publication" : " shared publications")
+    ));
+    var list = makeElement("ul");
+    link.source.works.filter(function (work) {
+      return link.target.works.indexOf(work) !== -1;
+    }).sort(function (a, b) {
+      return b.year - a.year || a.title.localeCompare(b.title);
+    }).forEach(function (work) {
+      var item = makeElement("li");
+      addPublicationLink(item, work);
+      item.appendChild(document.createTextNode(" — " + work.year + ", " + work.category));
+      list.appendChild(item);
+    });
+    authorDetails.appendChild(list);
+  }
+
+  function updateCoauthorSelection() {
+    if (!coauthorNetwork) {
+      return;
+    }
+    coauthorNetwork.authorNodes.forEach(function (node, name) {
+      node.classList.toggle("is-selected", name === selectedAuthor);
+    });
+    coauthorNetwork.linkElements.forEach(function (entry) {
+      var isSelected = entry.link === selectedLink || (selectedAuthor &&
+        (entry.link.source.name === selectedAuthor || entry.link.target.name === selectedAuthor));
+      entry.element.classList.toggle("is-highlighted", Boolean(isSelected));
+      entry.element.style.opacity = (selectedAuthor || selectedLink) && !isSelected ? "0.035" : "";
+    });
+  }
+
   function layoutAuthors(authors, links, width, height) {
     var centerX = width / 2;
     var centerY = height / 2;
@@ -440,8 +490,8 @@
       return counts.get(b) - counts.get(a) || a.localeCompare(b);
     });
     affiliations.forEach(function (affiliation) {
-      var item = makeElement("span");
-      item.appendChild(makeElement("span"));
+      var item = makeElement("span", "affiliation-legend-item");
+      item.appendChild(makeElement("span", "affiliation-swatch"));
       item.firstChild.style.backgroundColor = getAffiliationColor(affiliation);
       item.appendChild(document.createTextNode(affiliation + " (" + counts.get(affiliation) + ")"));
       legend.appendChild(item);
@@ -449,31 +499,51 @@
   }
 
   function renderAuthors(works) {
-    var svg = document.getElementById("coauthors-graph");
+    var svg = coauthorsSvg;
     var network = buildAuthorData(works);
     var authors = network.authors;
     var links = network.links;
     var width = 1000;
     var height = 700;
+    authorNames.replaceChildren();
+    authors.slice().sort(function (a, b) {
+      return a.name.localeCompare(b.name);
+    }).forEach(function (author) {
+      authorNames.appendChild(new Option(author.name, author.name));
+    });
     clearSvg(svg, width, height, "Co-author network; lines indicate shared publications");
 
     if (!authors.length) {
       svg.appendChild(svgElement("text", { x: 30, y: 40, class: "graph-label" }, "No co-authors match these filters."));
       document.getElementById("author-index").replaceChildren();
+      document.getElementById("affiliation-legend").replaceChildren();
+      coauthorNetwork = null;
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
       return;
     }
 
     renderAffiliationLegend(authors);
     layoutAuthors(authors, links, width, height);
 
-    var linkLayer = svgElement("g", { "aria-hidden": "true" });
+    var linkLayer = svgElement("g", { class: "coauthor-link-layer" });
+    var linkElements = [];
     links.forEach(function (link) {
       var line = svgElement("line", {
         x1: link.source.x, y1: link.source.y,
         x2: link.target.x, y2: link.target.y,
-        class: "graph-edge",
-        "stroke-width": Math.min(3, 0.7 + link.count * 0.55)
+        class: "graph-edge coauthor-edge",
+        "stroke-width": Math.max(2, Math.min(5, 1 + link.count * 0.65)),
+        tabindex: "0",
+        role: "button",
+        "aria-label": link.source.name + " and " + link.target.name +
+          ", " + link.count + (link.count === 1 ? " shared publication" : " shared publications")
       });
+      line.appendChild(svgElement("title", {}, link.source.name + " + " +
+        link.target.name + " — " + link.count + " shared works"));
+      activateOnKeyboard(line, function () {
+        showCollaboration(link);
+      });
+      linkElements.push({ link: link, element: line });
       if (selectedAuthor && link.source.name !== selectedAuthor && link.target.name !== selectedAuthor) {
         line.style.opacity = "0.035";
       }
@@ -499,37 +569,62 @@
       labeledAuthors.add(selectedAuthor);
     }
 
+    var authorNodes = new Map();
+    var authorCircles = new Map();
+    var authorLabels = new Map();
     authors.forEach(function (author) {
       var mainAffiliation = getMainAffiliation(author);
       var node = svgElement("g", {
-        class: "graph-node" + (selectedAuthor === author.name ? " is-selected" : ""),
+        class: "graph-node coauthor-node" + (selectedAuthor === author.name ? " is-selected" : ""),
         tabindex: "0",
         role: "button",
+        "data-author-name": author.name,
         "aria-label": author.name + ", " + author.works.length + " publications, " + mainAffiliation
       });
       var title = svgElement("title", {}, author.name + " — " + mainAffiliation +
         " — " + author.works.length + " works");
       node.appendChild(title);
-      node.appendChild(svgElement("circle", {
+      var circle = svgElement("circle", {
         cx: author.x, cy: author.y, r: author.radius,
         fill: getAffiliationColor(mainAffiliation)
-      }));
+      });
+      node.appendChild(circle);
+      authorNodes.set(author.name, node);
+      authorCircles.set(author.name, circle);
       if (labeledAuthors.has(author.name)) {
         var rightSide = author.x < width / 2;
-        node.appendChild(svgElement("text", {
+        var label = svgElement("text", {
           x: author.x + (rightSide ? author.radius + 4 : -author.radius - 4),
           y: author.y + 4,
           "text-anchor": rightSide ? "start" : "end",
           class: "graph-label"
-        }, author.name));
+        }, author.name);
+        node.appendChild(label);
+        authorLabels.set(author.name, label);
       }
       activateOnKeyboard(node, function () {
         selectedAuthor = author.name;
+        selectedLink = null;
         showAuthor(author);
-        renderAuthors(works);
+        authorSearch.value = author.name;
+        authorSearchStatus.textContent = "";
+        updateCoauthorSelection();
       });
       svg.appendChild(node);
     });
+    coauthorNetwork = {
+      authors: authors,
+      links: links,
+      width: width,
+      height: height,
+      authorNodes: authorNodes,
+      authorCircles: authorCircles,
+      authorLabels: authorLabels,
+      linkElements: linkElements
+    };
+    svg.setAttribute("viewBox", [
+      coauthorView.x, coauthorView.y, coauthorView.width, coauthorView.height
+    ].join(" "));
 
     var index = document.getElementById("author-index");
     index.replaceChildren();
@@ -541,12 +636,139 @@
       button.type = "button";
       button.addEventListener("click", function () {
         selectedAuthor = author.name;
+        selectedLink = null;
         showAuthor(author);
-        renderAuthors(works);
+        authorSearch.value = author.name;
+        authorSearchStatus.textContent = "";
+        updateCoauthorSelection();
       });
       item.appendChild(button);
       index.appendChild(item);
     });
+  }
+
+  function getSvgPoint(svg, event) {
+    var point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    return point.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  function setCoauthorView(view) {
+    coauthorView = view;
+    coauthorsSvg.setAttribute("viewBox", [
+      view.x, view.y, view.width, view.height
+    ].join(" "));
+  }
+
+  function bindCoauthorNavigation() {
+    coauthorsSvg.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0) {
+        return;
+      }
+      var node = event.target.closest(".coauthor-node");
+      if (node && coauthorNetwork) {
+        var name = node.getAttribute("data-author-name");
+        var author = coauthorNetwork.authors.find(function (item) {
+          return item.name === name;
+        });
+        if (!author) {
+          return;
+        }
+        var point = getSvgPoint(coauthorsSvg, event);
+        coauthorPointer = {
+          mode: "node",
+          author: author,
+          offsetX: author.x - point.x,
+          offsetY: author.y - point.y
+        };
+        coauthorsSvg.setPointerCapture(event.pointerId);
+        event.preventDefault();
+        return;
+      }
+      if (event.target.closest(".coauthor-edge")) {
+        return;
+      }
+      coauthorPointer = {
+        mode: "pan",
+        clientX: event.clientX,
+        clientY: event.clientY,
+        view: {
+          x: coauthorView.x,
+          y: coauthorView.y,
+          width: coauthorView.width,
+          height: coauthorView.height
+        }
+      };
+      coauthorsSvg.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    });
+
+    coauthorsSvg.addEventListener("pointermove", function (event) {
+      if (!coauthorPointer || !coauthorNetwork) {
+        return;
+      }
+      if (coauthorPointer.mode === "node") {
+        var author = coauthorPointer.author;
+        var point = getSvgPoint(coauthorsSvg, event);
+        author.x = Math.max(25, Math.min(
+          coauthorNetwork.width - 25, point.x + coauthorPointer.offsetX
+        ));
+        author.y = Math.max(25, Math.min(
+          coauthorNetwork.height - 25, point.y + coauthorPointer.offsetY
+        ));
+        var circle = coauthorNetwork.authorCircles.get(author.name);
+        circle.setAttribute("cx", author.x);
+        circle.setAttribute("cy", author.y);
+        var label = coauthorNetwork.authorLabels.get(author.name);
+        if (label) {
+          var rightSide = author.x < coauthorNetwork.width / 2;
+          label.setAttribute("x", author.x + (rightSide ? author.radius + 4 : -author.radius - 4));
+          label.setAttribute("y", author.y + 4);
+          label.setAttribute("text-anchor", rightSide ? "start" : "end");
+        }
+        coauthorNetwork.linkElements.forEach(function (entry) {
+          entry.element.setAttribute("x1", entry.link.source.x);
+          entry.element.setAttribute("y1", entry.link.source.y);
+          entry.element.setAttribute("x2", entry.link.target.x);
+          entry.element.setAttribute("y2", entry.link.target.y);
+        });
+        return;
+      }
+      var rect = coauthorsSvg.getBoundingClientRect();
+      var scaleX = coauthorPointer.view.width / rect.width;
+      var scaleY = coauthorPointer.view.height / rect.height;
+      setCoauthorView({
+        x: coauthorPointer.view.x - (event.clientX - coauthorPointer.clientX) * scaleX,
+        y: coauthorPointer.view.y - (event.clientY - coauthorPointer.clientY) * scaleY,
+        width: coauthorPointer.view.width,
+        height: coauthorPointer.view.height
+      });
+    });
+
+    function endPointer(event) {
+      if (coauthorPointer && coauthorsSvg.hasPointerCapture(event.pointerId)) {
+        coauthorsSvg.releasePointerCapture(event.pointerId);
+      }
+      coauthorPointer = null;
+    }
+    coauthorsSvg.addEventListener("pointerup", endPointer);
+    coauthorsSvg.addEventListener("pointercancel", endPointer);
+    coauthorsSvg.addEventListener("wheel", function (event) {
+      event.preventDefault();
+      var point = getSvgPoint(coauthorsSvg, event);
+      var factor = event.deltaY < 0 ? 0.9 : 1.1;
+      var width = Math.max(260, Math.min(1800, coauthorView.width * factor));
+      var height = Math.max(182, Math.min(1260, coauthorView.height * factor));
+      var ratioX = width / coauthorView.width;
+      var ratioY = height / coauthorView.height;
+      setCoauthorView({
+        x: point.x - (point.x - coauthorView.x) * ratioX,
+        y: point.y - (point.y - coauthorView.y) * ratioY,
+        width: width,
+        height: height
+      });
+    }, { passive: false });
   }
 
   function renderPublicationList() {
@@ -579,12 +801,50 @@
     countLabel.textContent = "Showing " + visible.length + " of " + publications.length + " publications.";
     selectedTopic = "";
     selectedAuthor = "";
+    selectedLink = null;
+    coauthorView = { x: 0, y: 0, width: 1000, height: 700 };
+    authorSearchStatus.textContent = "";
     topicDetails.textContent = "Select a topic or publication node to see details.";
     authorDetails.textContent = "Select a co-author node to see affiliations and shared works.";
     renderTopics(visible);
     renderAuthors(visible);
   }
 
+  function findAuthor() {
+    var query = authorSearch.value.trim().toLocaleLowerCase();
+    if (!query || !coauthorNetwork) {
+      authorSearchStatus.textContent = "Enter a co-author name to search.";
+      return;
+    }
+    var author = coauthorNetwork.authors.find(function (item) {
+      return item.name.toLocaleLowerCase() === query;
+    }) || coauthorNetwork.authors.find(function (item) {
+      return item.name.toLocaleLowerCase().indexOf(query) !== -1;
+    });
+    if (!author) {
+      authorSearchStatus.textContent = "No matching co-author in the selected publications.";
+      return;
+    }
+    selectedAuthor = author.name;
+    selectedLink = null;
+    showAuthor(author);
+    authorSearch.value = author.name;
+    authorSearchStatus.textContent = "";
+    updateCoauthorSelection();
+    var node = coauthorNetwork.authorNodes.get(author.name);
+    node.focus();
+  }
+
+  bindCoauthorNavigation();
+  document.getElementById("find-author").addEventListener("click", findAuthor);
+  authorSearch.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      findAuthor();
+    }
+  });
+  document.getElementById("fit-coauthors").addEventListener("click", function () {
+    setCoauthorView({ x: 0, y: 0, width: 1000, height: 700 });
+  });
   categoryFilter.addEventListener("change", render);
   yearFilter.addEventListener("change", render);
   renderPublicationList();
