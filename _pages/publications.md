@@ -5,12 +5,15 @@ permalink: /publications/
 author_profile: true
 ---
 
-You can also find my articles on <a href="https://www.researchgate.net/profile/Sarah-Juricic">my Researchgate profile</a>.
+The catalogue below covers journal articles, peer-reviewed conference papers, workshops, reports, and magazine contributions listed in my CV. You can also find my articles on [ResearchGate](https://www.researchgate.net/profile/Sarah-Juricic).
 
-Also, check out [*here*](https://sarah-ju.github.io/posts/2022/05/researchjourney/) a roadmap to my research journey (/!\under construction).
+Explore the interactive maps:
 
-{% include base_path %}
+- [Research topics](/publication-map/#topics)
+- [Co-authors and affiliations](/publication-map/#coauthors)
 
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
+{% assign works = site.data.publication_graph | sort: "year" | reverse %}
+
+{% for work in works %}
+- {% if work.page_url %}[{{ work.title }}]({{ work.page_url }}){% elsif work.url %}[{{ work.title }}]({{ work.url }}){% else %}{{ work.title }}{% endif %} — {{ work.authors | join: ", " }}. *{{ work.venue }}* ({{ work.year }}; {{ work.category }}).
 {% endfor %}

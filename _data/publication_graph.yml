@@ -1,0 +1,464 @@
+- id: journal-2025-htc-review
+  title: "Review of methods for assessing the measured Heat Transfer Coefficient (HTC)"
+  year: 2025
+  category: "Journal article"
+  venue: "Building and Environment"
+  authors: ["K. Ritoša", "M. Collett", "Sarah Juricic", "G. Henshaw", "M. Li", "S. Roels", "R. Fitton"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Measurement methods"]
+  url: "https://doi.org/10.1016/j.buildenv.2025.114082"
+  page_url: "/publication/2025-11-01_HTC_review"
+  author_affiliations:
+    "K. Ritoša": "KU Leuven"
+    "M. Collett": "Leeds Beckett University"
+    "Sarah Juricic": "CSTB"
+    "G. Henshaw": "University of Salford"
+    "M. Li": "Loughborough University"
+    "S. Roels": "KU Leuven"
+    "R. Fitton": "University of Salford"
+
+- id: journal-2025-bayesian-occupancy
+  title: "Bayesian approach for the assessment of heat transfer coefficients of buildings under occupancy"
+  year: 2025
+  category: "Journal article"
+  venue: "Journal of Building Performance Simulation"
+  authors: ["A. Pacquaut", "S. Rouchier", "Sarah Juricic", "A. Jay", "A. Challansonnex", "E. Wurtz"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Bayesian modelling", "Occupancy"]
+  url: "https://doi.org/10.1080/19401493.2025.2482973"
+  page_url: "/publication/2025-03-01_Bayesian_HTC_occupancy"
+  author_affiliations:
+    "A. Pacquaut": "LOCIE / CEA / CSTB"
+    "S. Rouchier": "LOCIE / Université Savoie Mont Blanc / CNRS"
+    "Sarah Juricic": "CSTB"
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten / INES"
+    "A. Challansonnex": "CSTB"
+    "E. Wurtz": "Université Grenoble Alpes / CEA-Liten / INES"
+
+- id: journal-2024-bayesian-solar
+  title: "Evaluation of a building envelope Heat Transfer Coefficient in use: Bayesian approach to improve the inclusion of solar gains"
+  year: 2024
+  category: "Journal article"
+  venue: "Journal of Building Performance Simulation"
+  authors: ["A. Pacquaut", "S. Rouchier", "A. Jay", "Sarah Juricic", "A. Challansonnex", "E. Wurtz"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Bayesian modelling", "Solar gains"]
+  url: "https://doi.org/10.1080/19401493.2024.2388218"
+  page_url: "/publication/2024-08-01_Bayesian_solar_gains"
+  author_affiliations:
+    "A. Pacquaut": "LOCIE / CEA / CSTB"
+    "S. Rouchier": "LOCIE / Université Savoie Mont Blanc / CNRS"
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten / INES"
+    "Sarah Juricic": "CSTB"
+    "A. Challansonnex": "CSTB"
+    "E. Wurtz": "Université Grenoble Alpes / CEA-Liten / INES"
+
+- id: journal-2024-coheating
+  title: "Extending the validity of co-heating tests to warmer and sunnier weather conditions using an equivalent exterior temperature"
+  year: 2024
+  category: "Journal article"
+  venue: "Energy & Buildings"
+  authors: ["A. Jay", "K. Campagna", "A. Pacquaut", "Sarah Juricic", "A. Challansonnex"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Co-heating", "Weather variability"]
+  url: "https://doi.org/10.1016/j.enbuild.2024.114483"
+  page_url: "/publication/2024-09-01_coheating_equivalent_temperature"
+  author_affiliations:
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten / INES"
+    "K. Campagna": "CSTB / LOCIE / INES"
+    "A. Pacquaut": "CSTB / LOCIE / INES"
+    "Sarah Juricic": "CSTB"
+    "A. Challansonnex": "CSTB"
+
+- id: journal-2024-cocooling
+  title: "Co-cooling, simulation-based exploration of a new method to measure the heat transfer coefficient of a building envelope in hot climate and summer period"
+  year: 2024
+  category: "Journal article"
+  venue: "Journal of Building Performance Simulation"
+  authors: ["K. Campagna", "A. Jay", "A. Pacquaut", "Sarah Juricic"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Co-cooling", "Building simulation"]
+  url: "https://doi.org/10.1080/19401493.2024.2338767"
+  page_url: "/publication/2024-04-01_co_cooling"
+  author_affiliations:
+    "K. Campagna": "CSTB / LOCIE / CEA"
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten / INES"
+    "A. Pacquaut": "CSTB / LOCIE / CEA"
+    "Sarah Juricic": "CSTB"
+
+- id: journal-2023-sereine
+  title: "The Sereine test: advances towards short and reproducible measurements of a whole building heat transfer coefficient"
+  year: 2023
+  category: "Journal article"
+  venue: "Energy & Buildings"
+  authors: ["Sarah Juricic", "M. Rabouille", "A. Challansonnex", "A. Jay", "S. Thébault", "S. Rouchier", "R. Bouchié"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Uncertainty analysis", "Measurement methods"]
+  url: "https://doi.org/10.1016/j.enbuild.2023.113585"
+  page_url: "/publication/2023-10-01_Sereine_test"
+  author_affiliations:
+    "Sarah Juricic": "CSTB"
+    "M. Rabouille": "INES"
+    "A. Challansonnex": "CSTB"
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten / INES"
+    "S. Thébault": "CSTB"
+    "S. Rouchier": "LOCIE / Université Savoie Mont Blanc / CNRS"
+    "R. Bouchié": "CSTB"
+
+- id: journal-2022-short-perturbation
+  title: "Design of a short perturbation method for on-site estimation of a building envelope thermal performance"
+  year: 2022
+  category: "Journal article"
+  venue: "Energy & Buildings"
+  authors: ["Sarah Juricic", "J. Goffart", "S. Rouchier", "A. Jay", "P. Oberlé"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Heating signals", "Building simulation"]
+  url: "https://doi.org/10.1016/j.enbuild.2022.112211"
+  page_url: "/publication/2021-05_EnBuild"
+  author_affiliations:
+    "Sarah Juricic": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "J. Goffart": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten"
+    "P. Oberlé": "INES PFE"
+- id: journal-2021-weather
+  title: "Influence of natural weather variability on the thermal characterisation of a building envelope"
+  year: 2021
+  category: "Journal article"
+  venue: "Applied Energy"
+  authors: ["Sarah Juricic", "J. Goffart", "S. Rouchier", "A. Foucquier", "N. Cellier", "G. Fraisse"]
+  topics: ["Building thermal performance", "Building simulation", "Weather variability", "Uncertainty analysis"]
+  url: "https://doi.org/10.1016/j.apenergy.2021.116582"
+  page_url: "/publication/2021-04-15_ApEn"
+  author_affiliations:
+    "Sarah Juricic": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "J. Goffart": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "A. Foucquier": "Université Grenoble Alpes / CEA-Liten / INES"
+    "N. Cellier": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "G. Fraisse": "Université Savoie Mont Blanc / CNRS / LOCIE"
+
+- id: conference-2023-greybox-calibration
+  title: "Towards automated stochastic Grey-Box Model Calibration for Heat Transfer Coefficient Inference"
+  year: 2023
+  category: "Peer-reviewed international conference"
+  venue: "Nordic Symposium of Building Physics"
+  authors: ["G. Faure", "Sarah Juricic", "M. Rabouille", "S. Rouchier", "A. Challansonnex", "A. Jay"]
+  topics: ["Building thermal performance", "Model calibration", "Bayesian modelling", "Heat transfer coefficient measurement"]
+  url: "https://doi.org/10.1088/1742-6596/2654/1/012048"
+  author_affiliations:
+    "G. Faure": "INES, Plateforme Formation & Évaluation"
+    "Sarah Juricic": "CSTB"
+    "M. Rabouille": "INES, Plateforme Formation & Évaluation"
+    "S. Rouchier": "LOCIE / Université Savoie Mont Blanc / CNRS"
+    "A. Challansonnex": "LOCIE"
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten / INES"
+
+- id: conference-2023-occupied-heat-gains
+  title: "Numerical test bench to evaluate the influence of heat gains on the estimation of Heat Transfer Coefficient under occupied conditions"
+  year: 2023
+  category: "Peer-reviewed international conference"
+  venue: "Nordic Symposium of Building Physics"
+  authors: ["A. Pacquaut", "S. Rouchier", "A. Jay", "A. Challansonnex", "Sarah Juricic", "E. Wurtz"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Occupancy", "Building simulation"]
+  url: "https://doi.org/10.1088/1742-6596/2654/1/012050"
+  author_affiliations:
+    "A. Pacquaut": "LOCIE / CEA / CSTB"
+    "S. Rouchier": "LOCIE / Université Savoie Mont Blanc / CNRS"
+    "A. Jay": "Université Grenoble Alpes / CEA-Liten / INES"
+    "A. Challansonnex": "CSTB"
+    "Sarah Juricic": "CSTB"
+    "E. Wurtz": "Université Grenoble Alpes / CEA-Liten / INES"
+
+- id: conference-2021-bayesian-coheating
+  title: "Bayesian approach to accounting for uncertain heating system efficiency in co-heating tests"
+  year: 2021
+  category: "Peer-reviewed international conference"
+  venue: "Building Simulation 2021: 17th Conference of IBPSA"
+  authors: ["Sarah Juricic", "S. Rouchier"]
+  topics: ["Building thermal performance", "Co-heating", "Bayesian modelling", "Uncertainty analysis"]
+  url: "https://www.researchgate.net/publication/351992852_Bayesian_approach_to_accounting_for_uncertain_heating_system_efficiency_in_co-heating_tests"
+  page_url: "/publication/2021-09-02_IBPSA_Bruges"
+  author_affiliations:
+    "Sarah Juricic": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Savoie Mont Blanc / CNRS / LOCIE"
+
+- id: conference-2021-perturbation-signal
+  title: "Designing a 24 h perturbation method for highly accurate estimation of a building heat transfer coefficient"
+  year: 2021
+  category: "Peer-reviewed international conference"
+  venue: "8th International Building Physics Conference"
+  authors: ["Sarah Juricic", "S. Rouchier", "J. Goffart"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Heating signals", "Building simulation"]
+  url: "https://doi.org/10.1088/1742-6596/2069/1/012145"
+  page_url: "/publication/2021-08-31_IBPC2021"
+  author_affiliations:
+    "Sarah Juricic": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "J. Goffart": "Université Savoie Mont Blanc / CNRS / LOCIE"
+
+- id: conference-2019-identifiability-unheated
+  title: "Identifiability of the Heat Transfer Coefficient in Buildings with Unheated Spaces"
+  year: 2019
+  category: "Peer-reviewed international conference"
+  venue: "16th Conference of IBPSA"
+  authors: ["Sarah Juricic", "P. Bacher", "J. Goffart", "S. Rouchier", "A. Foucquier", "G. Fraisse"]
+  topics: ["Building thermal performance", "Model identifiability", "Building energy modelling"]
+  url: "https://publications.ibpsa.org/conference/paper/?id=bs2019_210975"
+  author_affiliations:
+    "Sarah Juricic": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "P. Bacher": "Technical University of Denmark"
+    "J. Goffart": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "A. Foucquier": "Université Grenoble Alpes / CEA-Liten / INES"
+    "G. Fraisse": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+
+- id: conference-2018-parameter-interpretability
+  title: "Evaluation of the physical interpretability of calibrated building model parameters"
+  year: 2018
+  category: "Peer-reviewed international conference"
+  venue: "7th International Building Physics Conference"
+  authors: ["Sarah Juricic", "S. Rouchier", "A. Foucquier", "G. Fraisse"]
+  topics: ["Building energy modelling", "Model calibration", "Model interpretability"]
+  url: "https://doi.org/10.14305/ibpc.2018.ms-7.03"
+  author_affiliations:
+    "Sarah Juricic": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "A. Foucquier": "Université Grenoble Alpes / CEA-Liten / INES"
+    "G. Fraisse": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+
+- id: conference-2013-occupant-comfort
+  title: "Robust Climate Design Combines Energy Efficiency with Occupant Health and Comfort"
+  year: 2013
+  category: "Peer-reviewed international conference"
+  venue: "ASHRAE IAQ 2013: Environmental Health in Low Energy Buildings"
+  authors: ["S. R. Kurvers", "A. Raue", "J. L. Leijten", "E. R. van den Ham", "Sarah Juricic"]
+  topics: ["Indoor environment and occupant comfort", "Energy efficiency", "Building performance"]
+
+- id: conference-2012-building-robustness
+  title: "Robustness of a building: relationship between building characteristics and energy use and health and comfort perception"
+  year: 2012
+  category: "Peer-reviewed international conference"
+  venue: "7th Windsor Conference: The Changing Context of Comfort in an Unpredictable World"
+  authors: ["Sarah Juricic", "E. R. van den Ham", "S. R. Kurvers"]
+  topics: ["Indoor environment and occupant comfort", "Energy efficiency", "Building performance"]
+  url: "https://www.researchgate.net/profile/Sarah-Juricic/publication/288142490_Robustness_of_a_building_Relationship_between_building_characteristics_and_energy_use_and_health_and_comfort_perception/links/5dc56ebe92851c8180391b4e/Robustness-of-a-building-Relationship-between-building-characteristics-and-energy-use-and-health-and-comfort-perception.pdf"
+  author_affiliations:
+    "Sarah Juricic": "École Nationale des Travaux Publics de l’État / TU Delft"
+    "E. R. van den Ham": "TU Delft"
+    "S. R. Kurvers": "TU Delft"
+
+- id: conference-2011-school-performance
+  title: "Building performance evaluation of newly built school buildings: a pilot study"
+  year: 2011
+  category: "Peer-reviewed international conference"
+  venue: "Indoor Air 2011"
+  authors: ["Sarah Juricic", "F. van Dijken", "A. Boerstra"]
+  topics: ["Indoor environment and occupant comfort", "Building performance evaluation"]
+
+- id: conference-2026-wall-thermal-resistance
+  title: "Domaines de validité de méthodes de mesure de la résistance thermique d’une paroi"
+  year: 2026
+  category: "Peer-reviewed national conference"
+  venue: "Conférence Francophone de l’International Building Performance Simulation Association, Lyon"
+  authors: ["Sarah Juricic", "A. Challansonnex"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Measurement methods"]
+  url: "https://ibpsa.fr/joomla/index.php/telechargements?task=download.send&id=554:proceedings-ibpsa-2026&catid=65"
+  author_affiliations:
+    "Sarah Juricic": "CSTB"
+    "A. Challansonnex": "CSTB"
+
+- id: conference-2024-adjoining-flows
+  title: "Influence des flux mitoyens sur la justesse d'une mesure Sereine du coefficient de transmission thermique d'un appartement seul"
+  year: 2024
+  category: "Peer-reviewed national conference"
+  venue: "Conférence Francophone de l’International Building Performance Simulation Association, La Rochelle & Oléron"
+  authors: ["Sarah Juricic", "S. Thébault", "A. Challansonnex", "P. Schalbart"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Building simulation"]
+  url: "https://ibpsa.fr/joomla/index.php/telechargements?task=download.send&id=339:ibpsafr-2024-proceedings&catid=48"
+  note: "The official proceedings use “justesse”; the CV lists “précision”."
+  author_affiliations:
+    "Sarah Juricic": "CSTB"
+    "S. Thébault": "CSTB"
+    "A. Challansonnex": "CSTB"
+    "P. Schalbart": "Mines Paris / Université PSL / Centre d’Énergétique des Systèmes"
+
+- id: conference-2024-sampled-apartment
+  title: "Conditions de validité pour l'inférence d'une performance globale d'enveloppe de bâtiment à logements collectifs à partir d'une mesure par échantillonnage"
+  year: 2024
+  category: "Peer-reviewed national conference"
+  venue: "Conférence Francophone de l’International Building Performance Simulation Association, La Rochelle & Oléron"
+  authors: ["Sarah Juricic", "F. Lahlou", "S. Thébault", "A. Challansonnex"]
+  topics: ["Building thermal performance", "Heat transfer coefficient measurement", "Model identifiability"]
+  url: "https://ibpsa.fr/joomla/index.php/telechargements?task=download.send&id=339:ibpsafr-2024-proceedings&catid=48"
+  author_affiliations:
+    "Sarah Juricic": "CSTB"
+    "F. Lahlou": "CSTB"
+    "S. Thébault": "CSTB"
+    "A. Challansonnex": "CSTB"
+
+- id: conference-2020-data-learning
+  title: "Quantifier l'apprentissage par les données en approche bayésienne"
+  year: 2020
+  category: "Peer-reviewed national conference"
+  venue: "Conférence Francophone de l’International Building Performance Simulation Association, Reims"
+  authors: ["Sarah Juricic", "S. Rouchier", "A. Jay", "J. Goffart", "G. Fraisse"]
+  topics: ["Bayesian modelling", "Model calibration", "Uncertainty analysis"]
+  url: "https://ibpsa.fr/joomla/index.php/telechargements?task=download.send&id=199:juricic-1130-1130&catid=43"
+  author_affiliations:
+    "Sarah Juricic": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "A. Jay": "Université Grenoble Alpes / CEA / LITEN / INES"
+    "J. Goffart": "Université Savoie Mont Blanc / CNRS / LOCIE"
+    "G. Fraisse": "Université Savoie Mont Blanc / CNRS / LOCIE"
+
+- id: conference-2019-pysip
+  title: "pySIP: an open-source tool for Bayesian inference and prediction of heat transfer in buildings"
+  year: 2019
+  category: "Peer-reviewed national conference"
+  venue: "Congrès Français de Thermique"
+  authors: ["L. Raillon", "S. Rouchier", "Sarah Juricic"]
+  topics: ["Bayesian modelling", "Building energy modelling", "Heat transfer coefficient measurement"]
+  url: "https://www.researchgate.net/profile/Loic-Raillon/publication/338548648_pySIP_an_open-source_tool_for_Bayesian_inference_and_prediction_of_heat_transfer_in_buildings/links/5e1c37f44585159aa4cba90f/pySIP-an-open-source-tool-for-Bayesian-inference-and-prediction-of-heat-transfer-in-buildings.pdf"
+  author_affiliations:
+    "L. Raillon": "LOCIE"
+    "S. Rouchier": "LOCIE"
+    "Sarah Juricic": "LOCIE"
+
+- id: conference-2018-weather-rc
+  title: "Impact de la variabilité naturelle des conditions météorologiques sur l’estimation des paramètres : application aux modèles RC"
+  year: 2018
+  category: "Peer-reviewed national conference"
+  venue: "Conférence Francophone de l’International Building Performance Simulation Association"
+  authors: ["Sarah Juricic", "J. Goffart", "S. Rouchier", "A. Foucquier", "G. Fraisse"]
+  topics: ["Building energy modelling", "Weather variability", "Uncertainty analysis"]
+  url: "https://ibpsa.fr/joomla/index.php/telechargements?task=download.send&id=312:proceedings-ibpsa-fr-2018&catid=41"
+  author_affiliations:
+    "Sarah Juricic": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "J. Goffart": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "S. Rouchier": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+    "A. Foucquier": "Université Grenoble Alpes / CEA / LITEN / DTS / INES"
+    "G. Fraisse": "Université Grenoble Alpes / Université Savoie Mont Blanc / CNRS / LOCIE"
+
+- id: workshop-2025-block-performance
+  title: "Bayesian approach to assessing the overall counter-performance of housing block fabric"
+  year: 2025
+  category: "Workshop / non-peer-reviewed conference"
+  venue: "11th International Conference on Sensitivity Analysis of Model Output, Grenoble"
+  authors: ["Sarah Juricic"]
+  topics: ["Building thermal performance", "Bayesian modelling", "Sensitivity analysis"]
+  url: "https://samo2025.sciencesconf.org/data/pages/main.pdf"
+  note: "The conference programme names the presenter but does not state an affiliation."
+
+- id: workshop-2018-practical-identifiability
+  title: "Assessment of practical identifiability of overall heat loss coefficient by lumped model calibration"
+  year: 2018
+  category: "Workshop / non-peer-reviewed conference"
+  venue: "EBC Annex 71 Third Expert Meeting, Brussels"
+  authors: ["Sarah Juricic", "S. Rouchier"]
+  topics: ["Model identifiability", "Model calibration", "Heat transfer coefficient measurement"]
+  url: "https://bwk.kuleuven.be/bwf/projects/annex71/data/Minutes_4rd_expert_meeting_Brussels.pdf"
+  author_affiliations:
+    "Sarah Juricic": "Université Savoie Mont Blanc / LOCIE"
+
+- id: workshop-2018-thermal-aeraulic
+  title: "Estimating thermal and aeraulic properties of a building"
+  year: 2018
+  category: "Research-day presentation"
+  venue: "LOCIE Doctorate Day"
+  authors: ["Sarah Juricic"]
+  topics: ["Building thermal performance", "Airtightness and ventilation"]
+
+- id: workshop-2017-round-robin
+  title: "Structural and practical identifiability of RC models and application to the Round Robin Test Box"
+  year: 2017
+  category: "Workshop / non-peer-reviewed conference"
+  venue: "EBC Annex 71 First Expert Meeting, Loughborough"
+  authors: ["S. Rouchier", "Sarah Juricic"]
+  topics: ["Model identifiability", "Building energy modelling"]
+  url: "https://bwk.kuleuven.be/bwf/projects/annex71/data/agenda_Loughborough_meeting.pdf"
+  author_affiliations:
+    "S. Rouchier": "Université Savoie Mont Blanc"
+    "Sarah Juricic": "Université Savoie Mont Blanc"
+
+- id: workshop-2017-mexico
+  title: "Impact de la variabilité naturelle de la météo sur la calibration de modèle en physique du bâtiment"
+  year: 2017
+  category: "Workshop / non-peer-reviewed conference"
+  venue: "Rencontres du réseau Mexico, Montpellier"
+  authors: ["Sarah Juricic", "J. Goffart"]
+  topics: ["Building energy modelling", "Model calibration", "Weather variability"]
+
+- id: conference-2014-ventilation-certification
+  title: "Implementation and performance of ventilation systems: first review of voluntary certification controls in France"
+  year: 2014
+  category: "Conference contribution"
+  venue: "35th AIVC Conference, Poznan"
+  authors: ["Sarah Juricic", "F. Boithias"]
+  topics: ["Airtightness and ventilation", "Building performance evaluation"]
+  url: "https://www.aivc.org/sites/default/files/55.pdf"
+  author_affiliations:
+    "Sarah Juricic": "Cerema, Direction Territoriale Centre-Est"
+    "F. Boithias": "Cerema, Direction Territoriale Centre-Est"
+
+- id: conference-2013-large-building-airtightness
+  title: "Airtightness of very large volume buildings: measuring method and first results"
+  year: 2013
+  category: "Conference contribution"
+  venue: "34th AIVC Conference, Athens"
+  authors: ["F. Boithias", "S. Berthault", "Sarah Juricic"]
+  topics: ["Airtightness and ventilation", "Measurement methods"]
+  url: "https://www.aivc.org/sites/default/files/126.1367477663.full_.pdf"
+  author_affiliations:
+    "F. Boithias": "CETE de Lyon, Département Laboratoire d’Autun"
+    "S. Berthault": "CETE de Lyon, Département Laboratoire d’Autun"
+    "Sarah Juricic": "CETE de Lyon, Département Laboratoire d’Autun"
+
+- id: conference-2012-regulation-calibration
+  title: "Proposal for updating French regulation concerning airtightness measuring equipment calibration"
+  year: 2012
+  category: "Conference contribution"
+  venue: "33rd AIVC Conference, Copenhagen"
+  authors: ["F. Boithias", "Sarah Juricic", "S. Berthault"]
+  topics: ["Airtightness and ventilation", "Measurement methods", "Standards and certification"]
+  url: "https://www.aivc.org/sites/default/files/40%20AIVC_TightVent_Conference_Paper_2012.pdf"
+  author_affiliations:
+    "F. Boithias": "CETE de Lyon, Département Laboratoire d’Autun"
+    "Sarah Juricic": "CETE de Lyon, Département Laboratoire d’Autun"
+    "S. Berthault": "CETE de Lyon, Département Laboratoire d’Autun"
+
+- id: workshop-2012-airtightness-qualification
+  title: "Lessons learnt from the qualification of airtightness testers and regulatory quality management scheme in France"
+  year: 2012
+  category: "Workshop / non-peer-reviewed conference"
+  venue: "International AIVC Workshop, Brussels"
+  authors: ["Sarah Juricic", "F. Boithias", "J. Biaunier"]
+  topics: ["Airtightness and ventilation", "Standards and certification"]
+  url: "https://tightvent.org/wp-content/uploads/2012/01/Proceedings.pdf"
+  author_affiliations:
+    "Sarah Juricic": "CETE de Lyon"
+    "F. Boithias": "CETE de Lyon"
+    "J. Biaunier": "CETE de Lyon"
+
+- id: magazine-2012-energy-comfort
+  title: "Energie-efficiëntie en gebruikerscomfort verenigd"
+  year: 2012
+  category: "Magazine article"
+  venue: "TVVL Magazine, 41(12)"
+  authors: ["S. R. Kurvers", "E. R. van den Ham", "J. L. Leijten", "Sarah Juricic"]
+  topics: ["Indoor environment and occupant comfort", "Energy efficiency"]
+  url: "https://tvvl.nl/kennisbank/energie-efficientie-en-gebruikerscomfort-verenigd/"
+  author_affiliations:
+    "S. R. Kurvers": "TU Delft"
+    "E. R. van den Ham": "TU Delft"
+    "J. L. Leijten": "TU Delft"
+    "Sarah Juricic": "École Nationale des Travaux Publics de l’État"
+
+- id: report-2011-listening-to-schools
+  title: "Listening to school buildings: the performance of school buildings / Luisteren naar schoolgebouwen: hoe presteren schoolgebouwen?"
+  year: 2011
+  category: "Report"
+  venue: "The Netherlands"
+  authors: ["G. Grosfeld", "Sarah Juricic", "F. van Dijken", "A. Boerstra", "R. Krist", "D. Broekhuizen", "T. Verstegen"]
+  topics: ["Indoor environment and occupant comfort", "Building performance evaluation"]
+  url: "https://www.bouwstenen.nl/fileswijkplaats/Luisteren%20naar%20schoolgebouwen%20web%20BNA%202011.pdf"
+  note: "The CV lists these seven contributors together; the source report distinguishes article authorship from organizational credits."
+  author_affiliations:
+    "G. Grosfeld": "BNA Onderzoek / GSG architecten"
+    "Sarah Juricic": "BBA Binnenmilieu"
+    "F. van Dijken": "BBA Binnenmilieu"
+    "A. Boerstra": "BBA Binnenmilieu"
+    "R. Krist": "ICS adviseurs"

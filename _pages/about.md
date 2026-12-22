@@ -17,13 +17,10 @@ You will find : publications, code, tutorials, miscellaneous information about m
 
 Current interests
 ======
-/!\under construction
-* Model calibration at wall, building and disctrict scale
+* Model calibration at wall, building and hopefully one day at disctrict scale
 * identifiability & physical interpretability
 * design of experiment, pseudo-random signals
 * building energy data analysis under occupancy, poorly informative data
-
-
-! Works!
-------
-This page is under construction. You'll forgive the messiness :-)
+* simulation for HTC measurement method validation
+* uncertainty quantification
+* Bayesian inference
