@@ -7,5 +7,7 @@ author_profile: false
 
 {% include base_path %}
 {% for post in site.pages %}
-  {% include archive-single.html %}
+  {% unless post.url == "/talks/" or post.url == "/year-archive/" or post.url == "/talkmap.html" or post.url == "/categories/" or post.url == "/tags/" %}
+    {% include archive-single.html %}
+  {% endunless %}
 {% endfor %}

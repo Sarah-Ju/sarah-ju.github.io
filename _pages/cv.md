@@ -46,6 +46,8 @@ I am a research and expertise engineer at CSTB, developing robust, reproducible 
 
 Since 2023, I have led the building energy module at ESIEE Paris, Université Gustave Eiffel, teaching building physics and energy systems. I also contribute workshops on probabilistic modelling and automating EnergyPlus simulations with Python. My teaching experience includes acoustics, geotechnics, and materials at university level.
 
+I also have supervised PhD student Anaïs Pacquaut who defended her thesis in November 2025 and currently supervise Mirado Ravelonarivo. I have otherwise experience supervising interns and student projects.
+
 ## Recognition and service
 
 - Best Young Researcher Presentation, French IBPSA Conference, 2018.
