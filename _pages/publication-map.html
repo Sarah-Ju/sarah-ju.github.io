@@ -9,6 +9,7 @@ author_profile: true
   <p>Explore the full publication record by topic or collaboration. The map includes journal articles, peer-reviewed conference papers, workshops, reports, and magazine contributions listed in my CV.</p>
   <nav class="publication-map-nav" aria-label="Publication maps">
     <a href="#topics">Research topics</a>
+    <a href="#collaboration-map">Europe collaboration map</a>
     <a href="#coauthors">Co-authors and affiliations</a>
   </nav>
   <div class="publication-map-filters">
@@ -40,6 +41,31 @@ author_profile: true
       <div id="topic-details" class="publication-map-details" aria-live="polite">Select a topic or publication node to see details.</div>
     </aside>
   </div>
+</section>
+
+<section id="collaboration-map" class="publication-map-section" aria-labelledby="collaboration-map-heading">
+  <h2 id="collaboration-map-heading">Collaborations across Europe</h2>
+  <p>Each dot marks a city associated with a co-author’s verified publication affiliation. Dot size reflects the number of distinct publications I share with co-authors affiliated there; a paper is counted once per city.</p>
+  <p id="collaboration-map-count" role="status" aria-live="polite"></p>
+  <div class="publication-map-layout">
+    <div class="publication-map-visual">
+      <div class="publication-map-scroll publication-map-scroll-europe">
+        <svg id="collaboration-europe-map"
+             data-outline="{{ '/assets/europe-outline.svg' | relative_url }}"
+             role="img"
+             aria-label="Interactive map of Europe showing co-author affiliation locations"></svg>
+      </div>
+    </div>
+    <aside class="publication-map-details-panel" aria-label="Collaboration location details">
+      <h3>Location details</h3>
+      <div id="collaboration-map-details" class="publication-map-details" aria-live="polite">Select a map dot or location to see co-authors and shared publications.</div>
+    </aside>
+  </div>
+  <details class="collaboration-location-index-details">
+    <summary>Browse mapped locations</summary>
+    <ul id="collaboration-location-index" class="author-index collaboration-location-index"></ul>
+  </details>
+  <p class="publication-map-attribution">Only affiliations that identify a mappable city are shown. City points are approximate; markers in dense areas are spread slightly and connected to their city locations. Country boundaries are from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).</p>
 </section>
 
 <section id="coauthors" class="publication-map-section" aria-labelledby="coauthors-heading">
@@ -86,6 +112,7 @@ author_profile: true
 </noscript>
 
 <script type="application/json" id="publication-graph-data">{{ site.data.publication_graph | jsonify }}</script>
+<script type="application/json" id="collaboration-location-data">{{ site.data.collaboration_locations.locations | jsonify }}</script>
 <script src="{{ '/assets/js/publication-graph.js' | relative_url }}" defer></script>
 
 <style>
@@ -197,6 +224,17 @@ author_profile: true
     height: auto;
   }
 
+  .publication-map-scroll-europe {
+    height: 75vh;
+    min-height: 450px;
+    background: #f5f7fb;
+  }
+
+  .publication-map-scroll-europe svg {
+    height: 100%;
+    min-height: 450px;
+  }
+
   .publication-map-scroll-coauthors {
     height: 75vh;
     min-height: 450px;
@@ -280,6 +318,39 @@ author_profile: true
     overflow-y: auto;
   }
 
+  .collaboration-location-index-details {
+    margin: 0.8rem 0;
+  }
+
+  .collaboration-location-index-details summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .collaboration-location-index button {
+    padding: 0.2rem 0;
+    border: 0;
+    background: transparent;
+    color: #145967;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .collaboration-location-index button:hover,
+  .collaboration-location-index button:focus-visible {
+    text-decoration: underline;
+  }
+
+  .collaboration-location-index-details .author-index {
+    max-height: 20rem;
+    overflow-y: auto;
+  }
+
+  .publication-map-attribution {
+    color: #4a5870;
+    font-size: 0.8rem;
+  }
+
   .publication-map-list {
     margin-top: 2rem;
   }
@@ -355,6 +426,27 @@ author_profile: true
 
   .coauthor-edge.is-highlighted {
     stroke: #174f5c;
+  }
+
+  .collaboration-location-node {
+    cursor: pointer;
+  }
+
+  .map-location-leader {
+    stroke: #596f77;
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    opacity: 0.75;
+  }
+
+  .collaboration-location-node:focus {
+    outline: none;
+  }
+
+  .collaboration-location-node:focus circle,
+  .collaboration-location-node.is-selected circle {
+    stroke: #152c33;
+    stroke-width: 3;
   }
 
   @media (max-width: 800px) {

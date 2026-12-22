@@ -1,0 +1,115 @@
+locations:
+  - id: champs-sur-marne
+    city: "Champs-sur-Marne"
+    country: "France"
+    latitude: 48.853
+    longitude: 2.607
+    match_any: ["CSTB"]
+    source: "https://lannuaire.service-public.gouv.fr/gouvernement/caf96dcf-432b-488b-8b18-7aa0dca9f14e"
+  - id: le-bourget-du-lac
+    city: "Le Bourget-du-Lac"
+    country: "France"
+    latitude: 45.649
+    longitude: 5.86
+    match_any: ["LOCIE", "INES"]
+    source: "https://www.univ-smb.fr/locie/contact-2/"
+  - id: vaulx-en-velin
+    city: "Vaulx-en-Velin"
+    country: "France"
+    latitude: 45.777
+    longitude: 4.919
+    match_any: ["École Nationale des Travaux Publics de l’État"]
+    source: "https://lannuaire.service-public.gouv.fr/gouvernement/22c72c3c-0c07-480a-9669-0f779f7e6184"
+  - id: bron
+    city: "Bron"
+    country: "France"
+    latitude: 45.739
+    longitude: 4.913
+    match_any: ["Cerema, Direction Territoriale Centre-Est", "CETE de Lyon"]
+    exclude_if: ["Autun"]
+    source: "https://lannuaire.service-public.gouv.fr/gouvernement/19bfeebe-959c-404c-a0b1-371c30827bd0"
+  - id: autun
+    city: "Autun"
+    country: "France"
+    latitude: 46.95
+    longitude: 4.298
+    match_any: ["Autun"]
+    source: "https://annuaire-entreprises.data.gouv.fr/etablissement/13001831000123"
+  - id: grenoble
+    city: "Grenoble"
+    country: "France"
+    latitude: 45.1885
+    longitude: 5.7245
+    match_any: ["CEA-Liten", "CEA / LITEN"]
+    exclude_if: ["LOCIE", "INES"]
+    source: "https://liten.cea.fr/cea-tech/liten/english/Pages/Contact.aspx"
+  - id: delft
+    city: "Delft"
+    country: "Netherlands"
+    latitude: 52.0116
+    longitude: 4.3571
+    match_any: ["TU Delft"]
+    source: "https://www.tudelft.nl/en/about-tu-delft/contact-and-accessibility"
+  - id: the-hague
+    city: "The Hague"
+    country: "Netherlands"
+    latitude: 52.0705
+    longitude: 4.3007
+    match_any: ["BBA Binnenmilieu"]
+    source: "https://binnenmilieu.nl/en/contact/"
+  - id: apeldoorn
+    city: "Apeldoorn"
+    country: "Netherlands"
+    latitude: 52.2112
+    longitude: 5.9699
+    match_any: ["GSG architecten"]
+    source: "https://www.gsgarchitecten.nl/contact/"
+  - id: amsterdam
+    city: "Amsterdam"
+    country: "Netherlands"
+    latitude: 52.3676
+    longitude: 4.9041
+    match_any: ["BNA Onderzoek"]
+    source: "https://bna.nl/Over-BNA/Contact/"
+  - id: palaiseau
+    city: "Palaiseau"
+    country: "France"
+    latitude: 48.714
+    longitude: 2.245
+    match_any: ["Mines Paris"]
+    source: "https://www.ces.minesparis.psl.eu/Accueil/Contact/"
+  - id: leuven
+    city: "Leuven"
+    country: "Belgium"
+    latitude: 50.8798
+    longitude: 4.7005
+    match_any: ["KU Leuven"]
+    source: "https://www.kuleuven.be/english/contact/access"
+  - id: leeds
+    city: "Leeds"
+    country: "United Kingdom"
+    latitude: 53.8008
+    longitude: -1.5491
+    match_any: ["Leeds Beckett University"]
+    source: "https://www.leedsbeckett.ac.uk/contact-us/"
+  - id: loughborough
+    city: "Loughborough"
+    country: "United Kingdom"
+    latitude: 52.7721
+    longitude: -1.2062
+    match_any: ["Loughborough University"]
+    source: "https://www.lboro.ac.uk/about/contact/"
+  - id: salford
+    city: "Salford"
+    country: "United Kingdom"
+    latitude: 53.4875
+    longitude: -2.2901
+    match_any: ["University of Salford"]
+    source: "https://www.salford.ac.uk/about-us/contact-us"
+  - id: kongens-lyngby
+    city: "Kongens Lyngby"
+    country: "Denmark"
+    latitude: 55.7704
+    longitude: 12.5038
+    match_any: ["Technical University of Denmark"]
+    source: "https://www.dtu.dk/english/about/contact"

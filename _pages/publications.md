@@ -9,6 +9,7 @@ The catalogue below covers journal articles, peer-reviewed conference papers, wo
 
 Explore the interactive maps:
 
+- [Collaboration map across Europe](/publication-map/#collaboration-map)
 - [Research topics](/publication-map/#topics)
 - [Co-authors and affiliations](/publication-map/#coauthors)
 

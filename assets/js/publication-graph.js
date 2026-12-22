@@ -22,11 +22,31 @@
     return;
   }
 
+  var locationDataElement = document.getElementById("collaboration-location-data");
+  var locationRecords;
+  try {
+    locationRecords = JSON.parse(locationDataElement.textContent);
+  } catch (error) {
+    locationRecords = [];
+    document.getElementById("collaboration-map-count").textContent =
+      "The collaboration location data could not be read.";
+    console.error("Unable to parse collaboration location data.", error);
+  }
+  if (!Array.isArray(locationRecords)) {
+    locationRecords = [];
+    document.getElementById("collaboration-map-count").textContent =
+      "The collaboration location data has an invalid format.";
+  }
+
   var categoryFilter = document.getElementById("publication-category");
   var yearFilter = document.getElementById("publication-year");
   var countLabel = document.getElementById("publication-count");
   var topicDetails = document.getElementById("topic-details");
   var authorDetails = document.getElementById("author-details");
+  var collaborationMap = document.getElementById("collaboration-europe-map");
+  var collaborationMapCount = document.getElementById("collaboration-map-count");
+  var collaborationMapDetails = document.getElementById("collaboration-map-details");
+  var collaborationLocationIndex = document.getElementById("collaboration-location-index");
   var authorSearch = document.getElementById("author-search");
   var authorSearchStatus = document.getElementById("author-search-status");
   var authorNames = document.getElementById("author-names");
@@ -40,8 +60,10 @@
     "#3975a8", "#a38320", "#507d73", "#775d43", "#6f779e"
   ];
   var selectedTopic = "";
+  var selectedMapLocation = "";
   var selectedAuthor = "";
   var selectedLink = null;
+  var collaborationMapNodes = new Map();
   var coauthorView = { x: 0, y: 0, width: 1000, height: 700 };
   var coauthorNetwork = null;
   var coauthorPointer = null;
@@ -174,6 +196,247 @@
       list.appendChild(item);
     });
     topicDetails.appendChild(list);
+  }
+
+  function getAffiliationLocations(affiliation) {
+    var normalizedAffiliation = affiliation.toLocaleLowerCase();
+    return locationRecords.filter(function (location) {
+      var matches = (location.match_any || []).some(function (term) {
+        return normalizedAffiliation.indexOf(term.toLocaleLowerCase()) !== -1;
+      });
+      var excluded = (location.exclude_if || []).some(function (term) {
+        return normalizedAffiliation.indexOf(term.toLocaleLowerCase()) !== -1;
+      });
+      return matches && !excluded;
+    });
+  }
+
+  function buildCollaborationLocationData(works) {
+    var locations = new Map();
+    works.forEach(function (work) {
+      work.authors.forEach(function (authorName) {
+        if (authorName === "Sarah Juricic") {
+          return;
+        }
+        var affiliation = (work.author_affiliations || {})[authorName];
+        if (!affiliation) {
+          return;
+        }
+        getAffiliationLocations(affiliation).forEach(function (location) {
+          if (!locations.has(location.id)) {
+            locations.set(location.id, {
+              location: location,
+              authors: new Map(),
+              works: new Map()
+            });
+          }
+          var entry = locations.get(location.id);
+          entry.works.set(work.id, work);
+          if (!entry.authors.has(authorName)) {
+            entry.authors.set(authorName, new Map());
+          }
+          entry.authors.get(authorName).set(work.id, work);
+        });
+      });
+    });
+    return Array.from(locations.values());
+  }
+
+  function showCollaborationLocation(entry) {
+    selectedMapLocation = entry.location.id;
+    updateCollaborationMapSelection();
+    collaborationMapDetails.replaceChildren();
+    collaborationMapDetails.appendChild(makeElement(
+      "h4", "", entry.location.city + ", " + entry.location.country
+    ));
+    collaborationMapDetails.appendChild(makeElement(
+      "p", "", entry.works.size + " distinct shared " +
+        (entry.works.size === 1 ? "publication" : "publications") +
+        " across " + entry.authors.size +
+        (entry.authors.size === 1 ? " co-author." : " co-authors.")
+    ));
+
+    var authors = makeElement("ul");
+    Array.from(entry.authors.entries()).sort(function (a, b) {
+      return b[1].size - a[1].size || a[0].localeCompare(b[0]);
+    }).forEach(function (author) {
+      authors.appendChild(makeElement(
+        "li", "", author[0] + " (" + author[1].size +
+          (author[1].size === 1 ? " paper)" : " papers)")
+      ));
+    });
+    collaborationMapDetails.appendChild(authors);
+
+    var works = makeElement("ul");
+    Array.from(entry.works.values()).sort(function (a, b) {
+      return b.year - a.year || a.title.localeCompare(b.title);
+    }).forEach(function (work) {
+      var item = makeElement("li");
+      addPublicationLink(item, work);
+      item.appendChild(document.createTextNode(" — " + work.year + ", " + work.category));
+      works.appendChild(item);
+    });
+    collaborationMapDetails.appendChild(works);
+
+    if (entry.location.source) {
+      var source = makeElement("p");
+      var sourceLink = makeElement("a", "", "Affiliation location source");
+      sourceLink.href = entry.location.source;
+      source.appendChild(sourceLink);
+      collaborationMapDetails.appendChild(source);
+    }
+  }
+
+  function updateCollaborationMapSelection() {
+    collaborationMapNodes.forEach(function (node, id) {
+      node.classList.toggle("is-selected", id === selectedMapLocation);
+    });
+  }
+
+  function renderCollaborationMap(works) {
+    var width = 1000;
+    var height = 700;
+    var minLongitude = -25;
+    var maxLongitude = 42;
+    var minLatitude = 34;
+    var maxLatitude = 72;
+    var margin = 28;
+    var locations = buildCollaborationLocationData(works).sort(function (a, b) {
+      return b.works.size - a.works.size || a.location.city.localeCompare(b.location.city);
+    });
+    var outline = collaborationMap.getAttribute("data-outline");
+    clearSvg(collaborationMap, width, height, "Map of Europe showing co-author affiliation cities");
+    collaborationMap.appendChild(svgElement("image", {
+      href: outline,
+      x: 0,
+      y: 0,
+      width: width,
+      height: height,
+      "aria-hidden": "true"
+    }));
+
+    collaborationLocationIndex.replaceChildren();
+    collaborationMapNodes = new Map();
+    if (!locations.length) {
+      collaborationMap.appendChild(svgElement(
+        "text", { x: 40, y: 55, class: "graph-label" },
+        "No verified affiliation cities match these filters."
+      ));
+      collaborationMapCount.textContent = "No mappable co-author affiliations for these publications.";
+      collaborationMapDetails.textContent = "No verified affiliation locations match the selected filters.";
+      return;
+    }
+
+    var totalWorks = new Set();
+    var points = locations.map(function (entry) {
+      entry.works.forEach(function (work, id) {
+        totalWorks.add(id);
+      });
+      var location = entry.location;
+      var x = margin + ((location.longitude - minLongitude) /
+        (maxLongitude - minLongitude)) * (width - 2 * margin);
+      var y = margin + ((maxLatitude - location.latitude) /
+        (maxLatitude - minLatitude)) * (height - 2 * margin);
+      return {
+        entry: entry,
+        x: x,
+        y: y,
+        originalX: x,
+        originalY: y,
+        radius: 4 + Math.sqrt(entry.works.size) * 2.5
+      };
+    });
+
+    for (var iteration = 0; iteration < 60; iteration += 1) {
+      for (var first = 0; first < points.length; first += 1) {
+        for (var second = first + 1; second < points.length; second += 1) {
+          var firstPoint = points[first];
+          var secondPoint = points[second];
+          var dx = firstPoint.x - secondPoint.x;
+          var dy = firstPoint.y - secondPoint.y;
+          var distance = Math.sqrt(dx * dx + dy * dy);
+          var minimumDistance = firstPoint.radius + secondPoint.radius + 5;
+          if (distance >= minimumDistance) {
+            continue;
+          }
+          if (!distance) {
+            var angle = (first + second + 1) * 2.399;
+            dx = Math.cos(angle);
+            dy = Math.sin(angle);
+            distance = 1;
+          }
+          var separation = (minimumDistance - distance) * 0.28;
+          firstPoint.x = Math.max(20, Math.min(width - 20,
+            firstPoint.x + dx / distance * separation));
+          firstPoint.y = Math.max(20, Math.min(height - 20,
+            firstPoint.y + dy / distance * separation));
+          secondPoint.x = Math.max(20, Math.min(width - 20,
+            secondPoint.x - dx / distance * separation));
+          secondPoint.y = Math.max(20, Math.min(height - 20,
+            secondPoint.y - dy / distance * separation));
+        }
+      }
+    }
+
+    var leaderLayer = svgElement("g", { "aria-hidden": "true" });
+    points.forEach(function (point) {
+      if (Math.hypot(point.x - point.originalX, point.y - point.originalY) > 3) {
+        leaderLayer.appendChild(svgElement("line", {
+          x1: point.originalX,
+          y1: point.originalY,
+          x2: point.x,
+          y2: point.y,
+          class: "map-location-leader"
+        }));
+      }
+    });
+    collaborationMap.appendChild(leaderLayer);
+
+    points.forEach(function (point) {
+      var entry = point.entry;
+      var location = entry.location;
+      var node = svgElement("g", {
+        class: "graph-node collaboration-location-node",
+        tabindex: "0",
+        role: "button",
+        "aria-label": location.city + ", " + location.country + ", " +
+            entry.works.size + (entry.works.size === 1 ? " shared publication" : " shared publications"),
+          "data-location-id": location.id
+      });
+      node.appendChild(svgElement("title", {}, location.city + ", " +
+          location.country + " — " + entry.works.size + " shared " +
+          (entry.works.size === 1 ? "publication" : "publications")));
+      node.appendChild(svgElement("circle", {
+          cx: point.x,
+          cy: point.y,
+          r: point.radius,
+        fill: "#176b78",
+        stroke: "#fff",
+        "stroke-width": 2
+      }));
+      activateOnKeyboard(node, function () {
+        showCollaborationLocation(entry);
+      });
+      collaborationMap.appendChild(node);
+      collaborationMapNodes.set(location.id, node);
+
+      var item = makeElement("li");
+      var button = makeElement(
+        "button", "",
+        location.city + ", " + location.country + " — " + entry.works.size +
+          (entry.works.size === 1 ? " paper" : " papers")
+      );
+      button.type = "button";
+      button.addEventListener("click", function () {
+        showCollaborationLocation(entry);
+      });
+      item.appendChild(button);
+      collaborationLocationIndex.appendChild(item);
+    });
+
+    collaborationMapCount.textContent =
+      locations.length + " cities · " + totalWorks.size +
+      " distinct shared publications. Dot size reflects publication count.";
   }
 
   function colorForTopic(topic, topics) {
@@ -800,12 +1063,15 @@
     var visible = getVisiblePublications();
     countLabel.textContent = "Showing " + visible.length + " of " + publications.length + " publications.";
     selectedTopic = "";
+    selectedMapLocation = "";
     selectedAuthor = "";
     selectedLink = null;
     coauthorView = { x: 0, y: 0, width: 1000, height: 700 };
     authorSearchStatus.textContent = "";
     topicDetails.textContent = "Select a topic or publication node to see details.";
+    collaborationMapDetails.textContent = "Select a map dot or location to see co-authors and shared publications.";
     authorDetails.textContent = "Select a co-author node to see affiliations and shared works.";
+    renderCollaborationMap(visible);
     renderTopics(visible);
     renderAuthors(visible);
   }
